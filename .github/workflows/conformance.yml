@@ -1,0 +1,14 @@
+name: Conformance
+on: [push, pull_request]
+jobs:
+  schema:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - run: npm i -g ajv-cli@5
+      - run: npx ajv validate -s schema/contextual-commit.schema.json -d conformance/good-L2.json
+      - run: |
+          set +e
+          npx ajv validate -s schema/contextual-commit.schema.json -d conformance/bad-missing-fields.json && exit 1 || echo "bad sample correctly failed"

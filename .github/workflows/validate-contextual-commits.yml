@@ -1,0 +1,16 @@
+name: Validate Contextual Commits
+
+on:
+  pull_request:
+  push:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm install ajv-cli@5
+      - run: npx ajv validate -s schema/contextual-commit.schema.json -d "examples/*.json"

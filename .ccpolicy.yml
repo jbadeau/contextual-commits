@@ -1,0 +1,42 @@
+version: 1.0
+guid: org://acme-corp/policy/v1.0
+
+deny:
+  technologies:
+    - Log4j<2.17
+    - MD5
+    - FTP
+  tools:
+    - "curl | bash installers"
+  services:
+    - example-cloud-alpha
+  licenses:
+    - AGPL-3.0
+    - SSPL-1.0
+
+allow_licenses:
+  - MIT
+  - Apache-2.0
+  - BSD-3-Clause
+
+preferences:
+  languages: [ "TypeScript", "Go" ]
+  testing_frameworks: [ "jest", "pytest" ]
+  package_managers: [ "npm", "pip", "go" ]
+
+security:
+  dependency_vuln_max_severity: medium
+  runtime_vuln_max_severity: high
+  secret_scanning_required: true
+
+coverage:
+  overall_min_percent: 80
+  changed_lines_min_percent: 90
+  critical_paths:
+    - path: "src/payments/**"
+      min_percent: 95
+
+review:
+  require_human_approval: true
+  require_signoff_roles:
+    - owner:payments

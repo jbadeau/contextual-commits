@@ -1,0 +1,12 @@
+{
+  "schema": "https://contextual-commits.dev/schema/v1.0",
+  "commit": {},
+  "intent": {
+    "summary": "",
+    "details": ""
+  },
+  "actors": {
+    "authors": []
+  },
+  "timestamp": "not-a-date"
+}

@@ -1,0 +1,27 @@
+feat(context): add resilient code_refs and media blobs
+
+This change introduces resilient code_refs with snippet hashes and adds media blob support.
+See inline contextual commit for rationale and validation details.
+
+-----BEGIN CONTEXTUAL COMMIT JSON-----
+{
+  "schema": "https://contextual-commits.dev/schema/v0.1",
+  "commit": { "sha": "0123456789abcdef0123456789abcdef01234567" },
+  "intent": { "summary": "Support code_refs and media blobs", "details": "Improve survivability across refactors and allow screenshots/videos as evidence." },
+  "actors": { "authors": ["bot@org"] },
+  "constraints": ["Keep commit message self-contained", "Limit inline size to 64KB"],
+  "tradeoffs": ["Inline summary vs external blobs"],
+  "impacts": { "performance": "none", "security": "encourage no secrets" },
+  "validation": { "tests_added": ["schema validation"], "checklist": ["Anchors present", "Hash matches"] },
+  "references": [{ "type": "issue", "system": "GitHub", "id": 42, "url": "https://github.com/org/repo/issues/42", "title": "Contextual commits spec" }],
+  "code_refs": [ { "type": "method", "language": "python", "symbol": "ContextWriter.write_record", "file": "tools/context_writer.py", "line_start": 10, "line_end": 38, "signature": "def write_record(path: str, data: dict) -> None", "snippet_hash": "sha1:deadbeef..." } ],
+  "storage": { "policy": "hybrid", "max_inline_bytes": 65536 },
+  "timestamp": "2025-08-10T12:00:00Z"
+}
+-----END CONTEXTUAL COMMIT-----
+
+Context-Schema: https://contextual-commits.dev/schema/v0.1
+Context-Block-Format: json
+Context-Block-Hash: sha256:REPLACEME
+AI-Produced: yes
+Human-Review: required

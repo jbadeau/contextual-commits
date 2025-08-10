@@ -1,0 +1,31 @@
+{
+  "schema": "https://contextual-commits.dev/schema/v1.0",
+  "conformance": "L2-standard",
+  "commit": {
+    "sha": "0123456789abcdef0123456789abcdef01234567"
+  },
+  "intent": {
+    "summary": "Add input validation",
+    "details": "Prevent invalid IDs reaching DB."
+  },
+  "actors": {
+    "authors": [
+      "bot@org"
+    ]
+  },
+  "constraints": [
+    "No PII in logs"
+  ],
+  "tradeoffs": [
+    "Validation latency vs safety"
+  ],
+  "impacts": {
+    "security": "improves"
+  },
+  "validation": {
+    "tests_added": [
+      "test_input_validation"
+    ]
+  },
+  "timestamp": "2025-08-10T12:00:00Z"
+}

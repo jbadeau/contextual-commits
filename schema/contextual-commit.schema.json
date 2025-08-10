@@ -1,0 +1,702 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contextual-commits.dev/schema/v0.1",
+  "title": "Contextual Commit (v0.1)",
+  "type": "object",
+  "required": [
+    "schema",
+    "commit",
+    "intent",
+    "actors",
+    "constraints",
+    "tradeoffs",
+    "impacts",
+    "validation",
+    "timestamp"
+  ],
+  "properties": {
+    "schema": {
+      "type": "string",
+      "const": "https://contextual-commits.dev/schema/v0.1"
+    },
+    "commit": {
+      "type": "object",
+      "required": [
+        "sha"
+      ],
+      "properties": {
+        "sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "short": {
+          "type": "string"
+        },
+        "branch": {
+          "type": "string"
+        },
+        "pr": {
+          "type": [
+            "string",
+            "integer"
+          ]
+        }
+      }
+    },
+    "intent": {
+      "type": "object",
+      "required": [
+        "summary",
+        "details"
+      ],
+      "properties": {
+        "summary": {
+          "type": "string",
+          "minLength": 3
+        },
+        "details": {
+          "type": "string",
+          "minLength": 3
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "feature",
+            "fix",
+            "refactor",
+            "docs",
+            "test",
+            "build",
+            "ci",
+            "chore",
+            "revert",
+            "perf",
+            "security",
+            "policy"
+          ]
+        }
+      }
+    },
+    "actors": {
+      "type": "object",
+      "required": [
+        "authors"
+      ],
+      "properties": {
+        "authors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "reviewers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "approvers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tradeoffs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "impacts": {
+      "type": "object",
+      "properties": {
+        "performance": {
+          "type": "string"
+        },
+        "ux": {
+          "type": "string"
+        },
+        "security": {
+          "type": "string"
+        },
+        "cost": {
+          "type": "string"
+        },
+        "reliability": {
+          "type": "string"
+        }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "properties": {
+        "tests_added": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "benchmarks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "checklist": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "signoffs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "alternatives": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "approvals": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "prompts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "environment": {
+      "type": "object"
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "bc_break": {
+      "type": "boolean"
+    },
+    "privacy_security": {
+      "type": "string"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "references": {
+      "type": "array",
+      "description": "External artifacts linked to this change (issues, bugs, incidents, emails, chats, docs, etc.)",
+      "items": {
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "issue",
+              "bug",
+              "ticket",
+              "incident",
+              "prs",
+              "commit",
+              "email",
+              "chat",
+              "doc",
+              "runbook",
+              "design",
+              "spec",
+              "other",
+              "sbom",
+              "adr"
+            ]
+          },
+          "system": {
+            "type": "string",
+            "description": "System name (e.g., GitHub, Jira, Linear, ServiceNow, PagerDuty, Slack, Teams, Gmail)"
+          },
+          "id": {
+            "type": [
+              "string",
+              "number"
+            ],
+            "description": "Local identifier in the system (e.g., ISSUE-123)"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "title": {
+            "type": "string"
+          },
+          "channel": {
+            "type": "string",
+            "description": "Chat channel or email folder"
+          },
+          "thread": {
+            "type": "string",
+            "description": "Thread/timestamp/message-id"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "privacy": {
+            "type": "string",
+            "enum": [
+              "public",
+              "internal",
+              "confidential"
+            ]
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "code_refs": {
+      "type": "array",
+      "description": "Anchored references to specific code elements affected by this change.",
+      "items": {
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "method",
+              "function",
+              "class",
+              "field",
+              "variable",
+              "constant",
+              "file",
+              "block"
+            ]
+          },
+          "language": {
+            "type": "string"
+          },
+          "symbol": {
+            "type": "string",
+            "description": "Fully qualified symbol name if available"
+          },
+          "symbol_id": {
+            "type": "string",
+            "description": "Stable identifier from a code indexer (e.g., LSIF/LSP)"
+          },
+          "file": {
+            "type": "string"
+          },
+          "line_start": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "line_end": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "signature": {
+            "type": "string"
+          },
+          "snippet": {
+            "type": "string",
+            "description": "Optional excerpt used to compute hash"
+          },
+          "snippet_hash": {
+            "type": "string",
+            "description": "Hash of snippet for fuzzy re-anchoring (e.g., sha1:...)"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "renamed",
+              "removed"
+            ]
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "blobs": {
+      "type": "array",
+      "description": "Pointers to large or binary payloads (media, logs, attachments).",
+      "items": {
+        "type": "object",
+        "required": [
+          "role",
+          "mediaType",
+          "uri",
+          "size",
+          "digest"
+        ],
+        "properties": {
+          "role": {
+            "type": "string"
+          },
+          "mediaType": {
+            "type": "string"
+          },
+          "uri": {
+            "type": "string"
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "digest": {
+            "type": "string"
+          },
+          "compression": {
+            "type": "string"
+          },
+          "encryption": {
+            "type": "object",
+            "properties": {
+              "alg": {
+                "type": "string"
+              },
+              "key_id": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "preview": {
+            "type": "object",
+            "properties": {
+              "uri": {
+                "type": "string"
+              },
+              "mediaType": {
+                "type": "string"
+              },
+              "size": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "digest": {
+                "type": "string"
+              },
+              "width": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "additionalProperties": false
+          },
+          "text": {
+            "type": "object",
+            "properties": {
+              "alt_text": {
+                "type": "string"
+              },
+              "caption": {
+                "type": "string"
+              },
+              "ocr": {
+                "type": "string"
+              },
+              "transcript": {
+                "type": "string"
+              },
+              "language": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "media": {
+            "type": "object",
+            "properties": {
+              "width": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "duration_ms": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "fps": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "additionalProperties": false
+          },
+          "provenance": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "string"
+              },
+              "created_by": {
+                "type": "string"
+              },
+              "license": {
+                "type": "string"
+              },
+              "original_url": {
+                "type": "string"
+              },
+              "redactions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          "privacy": {
+            "type": "string",
+            "enum": [
+              "public",
+              "internal",
+              "confidential"
+            ]
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "storage": {
+      "type": "object",
+      "description": "Hints for how payloads are stored and inlined.",
+      "properties": {
+        "policy": {
+          "type": "string",
+          "enum": [
+            "inline",
+            "external",
+            "hybrid"
+          ]
+        },
+        "max_inline_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cache": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "conformance": {
+      "type": "string",
+      "enum": [
+        "L1-minimal",
+        "L2-standard",
+        "L3-advanced"
+      ],
+      "description": "Declares which required set the producer adheres to."
+    },
+    "extensions": {
+      "type": "object",
+      "description": "Vendor/org-specific fields live here to avoid forking the spec.",
+      "additionalProperties": true
+    },
+    "policy": {
+      "type": "object",
+      "properties": {
+        "pack": {
+          "type": "string"
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "compliance": {
+      "type": "object",
+      "properties": {
+        "licenses": {
+          "type": "object"
+        },
+        "vulnerabilities": {
+          "type": "object"
+        },
+        "coverage": {
+          "type": "object"
+        },
+        "secrets": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": true
+    },
+    "compaction": {
+      "type": "object",
+      "properties": {
+        "performed_by": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "strategy": {
+          "type": "string"
+        },
+        "lossless": {
+          "type": "boolean"
+        },
+        "original_uri": {
+          "type": "string"
+        },
+        "diff_digest": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "producer": {
+          "type": "string"
+        },
+        "agent": {
+          "type": "object"
+        },
+        "inputs": {
+          "type": "object"
+        },
+        "review": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": true
+    },
+    "access": {
+      "type": "object",
+      "properties": {
+        "visibility": {
+          "type": "string",
+          "enum": [
+            "public",
+            "internal",
+            "confidential"
+          ]
+        },
+        "audience": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "retention": {
+          "type": "object"
+        },
+        "audit": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": true
+    },
+    "encryption": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "blobs-only",
+            "capsule",
+            "hybrid"
+          ]
+        },
+        "alg": {
+          "type": "string"
+        },
+        "envelope": {
+          "type": "object"
+        },
+        "recipients": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "commitment": {
+          "type": "string"
+        },
+        "rotatable": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": true
+    },
+    "redactions": {
+      "type": "object",
+      "properties": {
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

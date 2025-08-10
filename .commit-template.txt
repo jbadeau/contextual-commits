@@ -1,0 +1,25 @@
+<type>(<scope>): <subject>
+
+<freeform body, as usual>
+
+-----BEGIN CONTEXTUAL COMMIT JSON-----
+{
+  "schema": "https://contextual-commits.dev/schema/v0.1",
+  "commit": { "sha": "<AUTO_FILLED_BY_CI_OPTIONALLY>" },
+  "intent": { "summary": "", "details": "" },
+  "actors": { "authors": [] },
+  "constraints": [],
+  "tradeoffs": [],
+  "impacts": {},
+  "validation": {},
+  "references": [],
+  "code_refs": [],
+  "storage": { "policy": "hybrid", "max_inline_bytes": 65536 },
+  "blobs": [],
+  "timestamp": "<YYYY-MM-DDTHH:MM:SSZ>"
+}
+-----END CONTEXTUAL COMMIT-----
+
+Context-Schema: https://contextual-commits.dev/schema/v0.1
+Context-Block-Format: json
+Context-Block-Hash: sha256:REPLACEME

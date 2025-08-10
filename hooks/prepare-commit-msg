@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Inject a contextual commit skeleton if the message lacks a block.
+set -euo pipefail
+FILE="$1"
+
+if ! grep -q "-----BEGIN CONTEXTUAL COMMIT" "$FILE"; then
+  cat >> "$FILE" <<'EOF'
+
+-----BEGIN CONTEXTUAL COMMIT JSON-----
+{
+  "schema": "https://contextual-commits.dev/schema/v0.1",
+  "commit": { "sha": "$(git rev-parse HEAD 2>/dev/null || echo "TBD")" },
+  "intent": { "summary": "", "details": "" },
+  "actors": { "authors": [] },
+  "constraints": [],
+  "tradeoffs": [],
+  "impacts": {},
+  "validation": {},
+  "references": [],
+  "code_refs": [],
+  "storage": { "policy": "hybrid", "max_inline_bytes": 65536 },
+  "blobs": [],
+  "timestamp": "$(date -u +"%Y-%m-%dT%H:%M:%SZ")"
+}
+-----END CONTEXTUAL COMMIT-----
+
+Context-Schema: https://contextual-commits.dev/schema/v0.1
+Context-Block-Format: json
+Context-Block-Hash: sha256:REPLACEME
+EOF
+fi

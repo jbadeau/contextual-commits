@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contextual-commits.dev/schema/ccpolicy-v1.json",
+  "title": "Contextual Commit Policy Pack (v1)",
+  "type": "object",
+  "required": [
+    "version",
+    "guid"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "guid": {
+      "type": "string"
+    },
+    "deny": {
+      "type": "object",
+      "properties": {
+        "technologies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tools": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "services": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "licenses": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "allow_licenses": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "preferences": {
+      "type": "object",
+      "properties": {
+        "languages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "testing_frameworks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "package_managers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "security": {
+      "type": "object",
+      "properties": {
+        "dependency_vuln_max_severity": {
+          "type": "string"
+        },
+        "runtime_vuln_max_severity": {
+          "type": "string"
+        },
+        "secret_scanning_required": {
+          "type": "boolean"
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "properties": {
+        "overall_min_percent": {
+          "type": "number"
+        },
+        "changed_lines_min_percent": {
+          "type": "number"
+        },
+        "critical_paths": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "min_percent": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "path",
+              "min_percent"
+            ]
+          }
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "properties": {
+        "require_human_approval": {
+          "type": "boolean"
+        },
+        "require_signoff_roles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,19 @@
+name: Validate Embedded Context
+
+on:
+  pull_request:
+  push:
+
+jobs:
+  validate-embedded-context:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm install -g ajv-cli@5
+      - name: Extract context from last commit
+        run: node tools/extract-context-from-commit.js _context.json
+      - name: Validate against schema
+        run: npx ajv validate -s schema/contextual-commit.schema.json -d _context.json

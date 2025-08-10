@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# DLP pre-commit: prevent committing secrets in the contextual block
+set -euo pipefail
+
+# get the prepared commit message if present
+MSG_FILE=".git/COMMIT_EDITMSG"
+if [ ! -f "$MSG_FILE" ]; then
+  exit 0
+fi
+
+BEGIN_LINE=$(grep -n "-----BEGIN CONTEXTUAL COMMIT" "$MSG_FILE" || true | cut -d: -f1 | head -n1)
+END_LINE=$(grep -n "-----END CONTEXTUAL COMMIT-----" "$MSG_FILE" || true | cut -d: -f1 | head -n1)
+
+if [[ -n "$BEGIN_LINE" && -n "$END_LINE" ]]; then
+  BLOCK=$(awk "NR>$BEGIN_LINE && NR<$END_LINE" "$MSG_FILE")
+  if echo "$BLOCK" | grep -E -f tools/dlp/rules.txt > /dev/null 2>&1; then
+    echo "✋ DLP: potential secret detected in contextual commit block. Please sanitize or mark private."
+    exit 1
+  fi
+fi

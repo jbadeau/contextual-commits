@@ -1,0 +1,195 @@
+{
+  "schema": "https://contextual-commits.dev/schema/v0.1",
+  "commit": {
+    "sha": "0123456789abcdef0123456789abcdef01234567",
+    "short": "0123456",
+    "branch": "feat/contextual-commits",
+    "pr": 1
+  },
+  "intent": {
+    "summary": "Introduce contextual commit standard scaffold",
+    "details": "Create schema and examples to encode decision intent so future AIs can respect org preferences.",
+    "category": "docs"
+  },
+  "actors": {
+    "authors": [
+      "you@org"
+    ],
+    "reviewers": [
+      "bot@example.com"
+    ]
+  },
+  "constraints": [
+    "Must be language-agnostic",
+    "Low friction for humans"
+  ],
+  "tradeoffs": [
+    "Chose JSON for default; YAML allowed",
+    "Git notes optional for sensitive repos"
+  ],
+  "impacts": {
+    "performance": "none",
+    "security": "encourage not to store secrets",
+    "cost": "minimal"
+  },
+  "validation": {
+    "tests_added": [],
+    "benchmarks": [],
+    "checklist": [
+      "Schema validates"
+    ],
+    "signoffs": [
+      "@you"
+    ]
+  },
+  "alternatives": [
+    "Only use commit message trailers (rejected: hard to encode rich structure)"
+  ],
+  "requirements": [
+    "Human- and machine-readable",
+    "Works offline"
+  ],
+  "links": [
+    "docs/spec"
+  ],
+  "timestamp": "2025-08-10T12:00:00Z",
+  "references": [
+    {
+      "type": "issue",
+      "system": "GitHub",
+      "id": 1,
+      "url": "https://github.com/your-org/contextual-commits/issues/1",
+      "title": "Define standard for contextual commits",
+      "privacy": "public"
+    },
+    {
+      "type": "chat",
+      "system": "Slack",
+      "channel": "#eng-specs",
+      "thread": "1723287600.000200",
+      "title": "Discussion on schema fields",
+      "privacy": "internal",
+      "notes": "Consensus on including references array"
+    },
+    {
+      "type": "incident",
+      "system": "PagerDuty",
+      "id": "P1-2025-0810",
+      "url": "https://pagerduty.example.com/incidents/P1-2025-0810",
+      "title": "Parsing failure due to missing schema field",
+      "privacy": "internal"
+    },
+    {
+      "type": "email",
+      "system": "Gmail",
+      "thread": "<message-id@example.com>",
+      "title": "Approval from architecture board",
+      "privacy": "confidential"
+    }
+  ],
+  "code_refs": [
+    {
+      "type": "method",
+      "language": "python",
+      "symbol": "ContextWriter.write_record",
+      "file": "tools/context_writer.py",
+      "line_start": 10,
+      "line_end": 38,
+      "signature": "def write_record(path: str, data: dict) -> None",
+      "snippet": "with open(path, 'w') as f:\n    json.dump(data, f, indent=2)\n",
+      "snippet_hash": "sha1:ff0e3c5573f930cfafd90100f050a045cb3d885a",
+      "status": "active",
+      "notes": "Initial implementation for writing context files"
+    },
+    {
+      "type": "field",
+      "language": "typescript",
+      "symbol": "CommitContext.schema",
+      "file": "src/types.ts",
+      "line_start": 5,
+      "line_end": 5,
+      "signature": "schema: string",
+      "snippet": "schema: string;",
+      "snippet_hash": "sha1:094501d4ec2c326a98f49f7360a7a6db90d0269f",
+      "status": "active"
+    }
+  ],
+  "blobs": [
+    {
+      "role": "screenshot",
+      "mediaType": "image/png",
+      "uri": "s3://org-cc/context/2025-08/abc123/screenshot.png",
+      "size": 284512,
+      "digest": "sha256:a1b2c3d4e5f6...",
+      "created_at": "2025-08-10T12:34:56Z",
+      "compression": "none",
+      "preview": {
+        "uri": "s3://org-cc/context/2025-08/abc123/screenshot.thumb.jpg",
+        "mediaType": "image/jpeg",
+        "size": 14231,
+        "digest": "sha256:d3e4f5...",
+        "width": 320,
+        "height": 200
+      },
+      "text": {
+        "alt_text": "Validation error banner in red",
+        "caption": "UI change requested by Design in INC-1042",
+        "ocr": "Invalid email address entered."
+      },
+      "media": {
+        "width": 1280,
+        "height": 720
+      },
+      "provenance": {
+        "source": "ScreenCapture",
+        "created_by": "alice@example.com",
+        "license": "internal"
+      },
+      "privacy": "internal"
+    },
+    {
+      "role": "video-demo",
+      "mediaType": "video/mp4",
+      "uri": "s3://org-cc/context/2025-08/abc123/demo.mp4",
+      "size": 10485760,
+      "digest": "sha256:deadbeef...",
+      "media": {
+        "width": 1920,
+        "height": 1080,
+        "duration_ms": 9300,
+        "fps": 30
+      },
+      "privacy": "confidential",
+      "notes": "Full walk-through of new feature; contains internal UI"
+    },
+    {
+      "role": "screenshot",
+      "mediaType": "image/png",
+      "uri": "file://.cc/blobs/sha256-a1b2c3.png",
+      "size": 284512,
+      "digest": "sha256:a1b2c3d4e5f6...",
+      "preview": {
+        "uri": "file://.cc/blobs/sha256-a1b2c3-thumb.jpg",
+        "mediaType": "image/jpeg",
+        "size": 14231,
+        "digest": "sha256:d3e4f5...",
+        "width": 320,
+        "height": 200
+      },
+      "text": {
+        "alt_text": "Validation error banner before/after",
+        "caption": "UI change requested by Design in INC-1042"
+      },
+      "media": {
+        "width": 1280,
+        "height": 720
+      },
+      "privacy": "internal"
+    }
+  ],
+  "storage": {
+    "policy": "hybrid",
+    "max_inline_bytes": 65536,
+    "cache": "content-addressed"
+  }
+}

@@ -1,0 +1,6 @@
+# Simple DLP rules (regex per line)
+AKIA[0-9A-Z]{16}                    # AWS Access Key ID
+(?i)secret[_-]?key\s*[:=]\s*.+    # generic secret key
+xox[abprs]-[0-9a-zA-Z-]{10,48}      # Slack token
+(?i)api[_-]?key\s*[:=]\s*.+       # API key
+[0-9a-f]{32}                        # md5-like token

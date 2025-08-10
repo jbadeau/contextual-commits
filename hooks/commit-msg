@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+FILE="$1"
+
+# If block is present, compute sha256 and ensure trailer exists/matches.
+BEGIN_LINE=$(grep -n "-----BEGIN CONTEXTUAL COMMIT" "$FILE" || true | cut -d: -f1 | head -n1)
+END_LINE=$(grep -n "-----END CONTEXTUAL COMMIT-----" "$FILE" || true | cut -d: -f1 | head -n1)
+
+if [[ -n "$BEGIN_LINE" && -n "$END_LINE" ]]; then
+  BLOCK=$(awk "NR>$BEGIN_LINE && NR<$END_LINE" "$FILE")
+  HASH="sha256:$(printf "%s" "$BLOCK" | openssl sha256 -r | awk '{print $1}')"
+  if grep -q "^Context-Block-Hash:" "$FILE"; then
+    # Replace existing trailer
+    sed -i.bak -E "s|^Context-Block-Hash:.*$|Context-Block-Hash: ${HASH}|g" "$FILE"
+  else
+    printf "\nContext-Block-Hash: %s\n" "$HASH" >> "$FILE"
+  fi
+fi

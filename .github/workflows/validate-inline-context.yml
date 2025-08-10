@@ -1,0 +1,26 @@
+name: Validate Inline Contextual Commit
+
+on:
+  pull_request:
+  push:
+
+jobs:
+  validate-inline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm install -g ajv-cli@5
+      - name: Extract latest commit message
+        run: |
+          git log -1 --pretty=%B > latest_commit.txt
+      - name: Extract context block
+        run: |
+          awk '/BEGIN CONTEXTUAL COMMIT/{flag=1;next}/END CONTEXTUAL COMMIT/{flag=0}flag' latest_commit.txt > block.json
+      - name: Validate schema
+        run: |
+          npx ajv validate -s schema/contextual-commit.schema.json -d block.json
